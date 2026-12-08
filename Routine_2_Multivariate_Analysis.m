@@ -1,7 +1,7 @@
 % Routine developed for the article submitted to the journal Metabolomics
 % GC-MS profiling of the polar urinary metabolome identifies candidate biomarkers associated with endometriosis
 % Supervisor: Prof. Dr. Murilo de Oliveira Souza
-% PhD Student: Tayn� de Oliveira Costa
+% PhD Student: Tayná de Oliveira Costa
 
 % ------------------------------------------------------------------------
 % MULTIVARIATE ANALYSIS
@@ -59,7 +59,7 @@ cd(pretratPath);
 
 cd(pcaGuiPath);
 pca_gui;
-% X_pareto_pca_TUPA, y_pca_TUPA, sample_names_pca_TUPA, feature_names_pca_TUPA
+% X_pareto_pca_tupa, y_pca_tupa, sample_names_pca_tupa, feature_names_pca_tupa
 
 % ------------------------------------------------------------------------
 % PCA - BATCH EFFECT
@@ -263,7 +263,7 @@ for i = 1:nSamples
     elseif startsWith(sample_names{i}, 'N', 'IgnoreCase', true)
         y_final(i) = 2;
     else
-        error('Amostra sem classifica��o P ou N: %s', sample_names{i});
+        error('Amostra sem classificação P ou N: %s', sample_names{i});
     end
 end
 
@@ -452,7 +452,7 @@ clear model model2 Var_imp options n1tree xaxis nvar
 
 disp('Opening saved RF model...')
 
-Past1 = 'C:\Users\tayna\OneDrive\Documentos\MATLAB\Amostras_Ufes\RandomForest\Modelo final2';
+Past1 = 'C:\Users\tayna\OneDrive\Documentos\MATLAB\Amostras_Ufes\RandomForest';
 Past2 = Past1;
 
 arquivo_modelo = fullfile(Past1, 'modelo_RF.mat');
@@ -465,7 +465,7 @@ load(arquivo_modelo)
 
 
 % CALIBRATION PROBABILITY AS IN-BAG
-disp('C�?LCULO DE PROBABILIDADE CONJUNTO CALIBRAÇÃO COMO IN-BAG')
+disp('CÃ?LCULO DE PROBABILIDADE CONJUNTO CALIBRAÃÃO COMO IN-BAG')
 
 Treino_pred = zeros(size(ycal,1), size(model,1));
 Treino_Real = zeros(size(ycal,1), size(model,1));
@@ -494,7 +494,7 @@ train_out_model = train_out_model(train_out_model > 0,1);
 
 if size(train_out_model,1) >= 0.3 * size(ycal,1)
     beep;
-    warning('Há mais de 30%% de amostras ycal não inseridas no modelo')
+    warning('HÃ¡ mais de 30%% de amostras ycal nÃ£o inseridas no modelo')
 end
 
 groups = unique(ycal);
@@ -511,7 +511,7 @@ for ki = 1:length(ycal)
     end
 end
 
-disp('***** Gerando gráfico Amostras Calibração In-Bag *****')
+disp('***** Gerando grÃ¡fico Amostras CalibraÃ§Ã£o In-Bag *****')
 target = graph_prob(ycal, Prob_train);
 title('Calibration/In-Bag')
 savefig(gcf, fullfile(Past2, 'Prob_Calibration_In-Bag.fig'))
@@ -519,7 +519,7 @@ close all
 
 
 % CALIBRATION PROBABILITY AS OOB
-disp('C�?LCULO DE PROBABILIDADE AMOSTRAS CALIBRAÇÃO COMO OOB')
+disp('CÃ?LCULO DE PROBABILIDADE AMOSTRAS CALIBRAÃÃO COMO OOB')
 
 TreinOOB_pred = model2.predp;
 
@@ -532,7 +532,7 @@ end
 trainOOB_out_model = trainOOB_out_model(trainOOB_out_model > 0,1);
 
 if size(trainOOB_out_model,1) >= 0.3 * size(ycal,1)
-    warning('Há mais de 30%% de amostras ycal não inseridas no modelo como OOB')
+    warning('HÃ¡ mais de 30%% de amostras ycal nÃ£o inseridas no modelo como OOB')
 end
 
 Prob_trainOOB = zeros(size(ycal,1), size(groups,1));
@@ -547,7 +547,7 @@ for ki = 1:length(ycal)
     end
 end
 
-disp('***** Gerando gráfico Amostras Calibração Out-of-Bag *****')
+disp('***** Gerando grÃ¡fico Amostras CalibraÃ§Ã£o Out-of-Bag *****')
 graph_prob(ycal, Prob_trainOOB);
 title('Calibration/Out-of-Bag')
 savefig(gcf, fullfile(Past2, 'Prob_Calibration_OOB.fig'))
@@ -556,7 +556,7 @@ close all
 
 % SUBPLOT IN-BAG + OOB
 classes = unique(ycal);
-disp('***** Gerando gráfico Amostras Calibração In-Bag e Out-of-Bag *****')
+disp('***** Gerando grÃ¡fico Amostras CalibraÃ§Ã£o In-Bag e Out-of-Bag *****')
 
 c = hgload(fullfile(Past2, 'Prob_Calibration_In-Bag.fig'));
 k = hgload(fullfile(Past2, 'Prob_Calibration_OOB.fig'));
@@ -576,7 +576,7 @@ close all
 
 
 % TEST PROBABILITY
-disp('C�?LCULO PROBABILIDADE AMOSTRAS DE TESTE EXTERNO')
+disp('CÃ?LCULO PROBABILIDADE AMOSTRAS DE TESTE EXTERNO')
 
 Test_pred = model2.predtest;
 
@@ -594,7 +594,7 @@ for ki = 1:length(ytest)
     end
 end
 
-disp('***** Gerando gráfico Probabilidade Amostras Teste Externo *****')
+disp('***** Gerando grÃ¡fico Probabilidade Amostras Teste Externo *****')
 target = graph_prob(ytest, Prob_test);
 title('External Test')
 savefig(gcf, fullfile(Past2, 'Prob_Test.fig'))
@@ -603,7 +603,7 @@ close all
 
 % SUBPLOT IN-BAG / OOB / TEST
 classes = unique(ycal);
-disp('***** Gerando gráficos Calibração In-Bag; OOB e Teste Externo *****')
+disp('***** Gerando grÃ¡ficos CalibraÃ§Ã£o In-Bag; OOB e Teste Externo *****')
 
 c = hgload(fullfile(Past2, 'Prob_Calibration_In-Bag.fig'));
 k = hgload(fullfile(Past2, 'Prob_Calibration_OOB.fig'));
